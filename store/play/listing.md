@@ -46,7 +46,7 @@ Play Console의 각 칸에 그대로 붙여 넣을 수 있게 정리했어요. �
 |---|---|
 | 앱 아이콘 (512×512) | `store/play/play-icon-512.png` |
 | 그래픽 이미지 (1024×500) | `store/play/feature-graphic-1024x500.png` |
-| 휴대전화 스크린샷 (2~8장) | `store/play/screenshots/` 네 장 (1080×1920) |
+| 휴대전화 스크린샷 (2~8장) | `store/play/screenshots/` 다섯 장 (1080×1920) |
 | 동영상 (선택) | `store/video/orbit-hop-shorts.mp4`를 YouTube에 올린 뒤 그 주소 |
 
 ## 앱 콘텐츠 (정책 설문)

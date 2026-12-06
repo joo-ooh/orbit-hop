@@ -380,8 +380,9 @@ function game() {
   const PLANET_HUES = [['#ff9f7a', '#c2456b'], ['#8fd3ff', '#3b5bd6'], ['#b6f28a', '#2f9e78'], ['#ffd36e', '#e0723a'], ['#e3a6ff', '#7646c9'], ['#ff8fb6', '#b23a7a']];
 
   // Operator settings
-  // autoplayStopAt (no UI, set by the video capture script): from that planet on, autoplay misses on purpose
-  const ADMIN_DEFAULTS = { god: false, noTimer: false, aim: false, info: false, autoplay: false, autoplayStopAt: 0, startN: 0, timeScale: 1, unlockAll: false };
+  // set only by the capture scripts (no UI): autoplayStopAt = from that planet on, autoplay misses on purpose;
+  // autoplaySkips = planets where autoplay tries to land past the next planet
+  const ADMIN_DEFAULTS = { god: false, noTimer: false, aim: false, info: false, autoplay: false, autoplayStopAt: 0, autoplaySkips: [], startN: 0, timeScale: 1, unlockAll: false };
   let admin = Object.assign({}, ADMIN_DEFAULTS, store.get('oh_admin', {}));
   const adminActive = () => admin.god || admin.noTimer || admin.aim || admin.info || admin.autoplay || admin.startN > 0 || admin.timeScale !== 1 || admin.unlockAll;
   // settings that make a run unfair for the leaderboard
@@ -701,6 +702,19 @@ function game() {
     }
     if (player.timer < 0.35) { autoPrevB = null; return; }
     const fs = U * 640;
+    // skip attempt: launch when the path clears the next orbit and lands well inside the one after it;
+    // give up and hop normally once half the ring has run out
+    const beyond = planets.find(q => q.n === p.n + 2);
+    if ((admin.autoplaySkips || []).includes(p.n) && beyond && player.timer < p.life * 0.5) {
+      const depth = q => {
+        const rvx = -Math.sin(player.ang) * player.dir * fs + p.vx - q.vx, rvy = Math.cos(player.ang) * player.dir * fs;
+        const dx = q.x - player.x, dy = q.y - player.y;
+        if (dx * rvx + dy * rvy <= 0) return Infinity; // behind us
+        return Math.abs(dx * rvy - dy * rvx) / Math.hypot(rvx, rvy) / q.orbitR;
+      };
+      if (depth(next) > 1.15 && depth(beyond) < 0.8) tap();
+      return;
+    }
     // velocity relative to the (possibly drifting) next planet
     const vx = -Math.sin(player.ang) * player.dir * fs + p.vx - next.vx;
     const vy = Math.cos(player.ang) * player.dir * fs;

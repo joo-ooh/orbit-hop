@@ -84,7 +84,7 @@ https://appstoreconnect.apple.com > **앱** > **+** > **신규 앱**
 
 `store/listing.md`의 값을 각 칸에 붙여 넣으세요.
 
-- 스크린샷: `store/screenshots/`의 PNG 네 장 (iPhone 6.9")
+- 스크린샷: `store/screenshots/`의 PNG 다섯 장 (iPhone 6.9")
 - 개인정보처리방침 URL: https://joo-ooh.github.io/orbit-hop/privacy/
 - 지원 URL: https://joo-ooh.github.io/orbit-hop/support/
 - 앱 개인정보 보호: "데이터를 수집하지 않음"

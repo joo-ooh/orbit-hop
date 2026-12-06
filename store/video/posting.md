@@ -1,6 +1,6 @@
 # 쇼츠 영상 올리기
 
-`orbit-hop-shorts.mp4`: 1080×1920 세로, 30fps, 약 21초, 소리 포함. YouTube Shorts, Instagram Reels, TikTok에 그대로 올릴 수 있어요.
+`orbit-hop-shorts.mp4`: 1080×1920 세로, 30fps, 약 22초, 소리 포함. PERFECT 콤보, 더블 점프 보너스, 구역 변경, 게임 오버, 끝 화면 순서예요. YouTube Shorts, Instagram Reels, TikTok에 그대로 올릴 수 있어요.
 
 ## 언제 올릴까
 - **출시 당일**에 세 곳에 모두 올리세요. 영상 끝 화면이 "App Store 출시 예정"이라, 출시 전에 올리면 "곧 나와요" 티저로도 쓸 수 있어요.

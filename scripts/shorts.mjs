@@ -1,76 +1,56 @@
 // Renders a vertical Shorts/Reels/TikTok clip (1080x1920, 30fps) of autoplay gameplay.
 //   node scripts/shorts.mjs --dry            try seeds quickly (no frames) and print how each run goes
-//   node scripts/shorts.mjs --seed 7         render frames + sound log for one seed into store/video/work/
+//   node scripts/shorts.mjs --seed 8         render frames + sound log for one seed into store/video/work/
 // Then: python3 scripts/make_shorts_audio.py && the ffmpeg step it prints (or `npm run shorts`).
 //
 // The page runs on a virtual clock (performance.now, requestAnimationFrame, setTimeout), so every
 // frame is captured at an exact time no matter how slow the screenshot is, and runs are repeatable.
 import { execFileSync } from 'node:child_process';
-import { createServer } from 'node:http';
 import { readFile, mkdir, rm, writeFile } from 'node:fs/promises';
-import { dirname, join, extname } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { serveWww, pageInit, isSkipSound, isZoneSound } from './capture-kit.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const dry = args.includes('--dry');
 const seedArg = args.includes('--seed') ? Number(args[args.indexOf('--seed') + 1]) : 1;
 const STOP_AT = 13; // autoplay misses on purpose from this planet on
+const SKIPS = [3, 4, 5, 6]; // planets where autoplay tries a skip landing (to show the bonus)
 const FPS = 30;
 const work = join(root, 'store/video/work');
 
-// timeline (seconds). Captions sit in the upper-middle: Shorts covers the bottom and right edges with its own UI.
+// Captions sit in the upper-middle: Shorts covers the bottom and right edges with its own UI.
+// Opening lines are on a fixed timeline; the rest follow events in the run (first skip, zone change).
 const CAPTIONS = [
   { from: 0.2, to: 2.8, text: '탭 한 번이면<br><em>날아가요</em>' },
-  { from: 3.2, to: 7.6, text: '가장자리를 스치면<br><em>PERFECT</em>' },
-  { from: 8.2, to: 13.2, text: '올라갈수록<br><em>더 빨라져요</em>' },
+  { from: 3.2, to: 6.8, text: '가장자리를 스치면<br><em>PERFECT</em>' },
 ];
+const SKIP_CAPTION = { after: 0, hold: 2.6, text: '건너뛰면<br><em>보너스 점수</em>' };
+// the zone banner speaks for itself; this line follows once it has faded
+const ZONE_CAPTION = { after: 2.8, hold: 3, text: '올라갈수록<br><em>더 빨라져요</em>' };
 const OVER_CAPTION = '당신은<br><em>몇 점까지?</em>';
 const OVER_HOLD = 2.6, END_CARD = 2.6, MAX_SECONDS = 40;
 
 execFileSync('node', [join(root, 'scripts/build.mjs'), '--dev'], { stdio: 'inherit' });
 const iconB64 = (await readFile(join(root, 'resources/icon.png'))).toString('base64');
-
-const TYPES = { '.html': 'text/html; charset=utf-8', '.ttf': 'font/ttf' };
-const server = createServer(async (req, res) => {
-  const path = join(root, 'www', decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\/$/, '/index.html'));
-  let body;
-  try { body = await readFile(path); } catch { res.writeHead(404); res.end(); return; }
-  res.writeHead(200, { 'content-type': TYPES[extname(path)] || 'application/octet-stream' });
-  res.end(body);
-}).listen(0);
-const url = `http://127.0.0.1:${server.address().port}/`;
+const { server, url } = serveWww(root);
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
-
-function pageInit({ seed, storage }) {
-  // seeded Math.random (mulberry32) so a seed always produces the same level and run
-  let s = seed >>> 0;
-  Math.random = () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  // virtual clock
-  let now = 0, rafs = [], timers = [], timerId = 0;
-  performance.now = () => now;
-  window.requestAnimationFrame = cb => { rafs.push(cb); return rafs.length; };
-  window.setTimeout = (cb, ms = 0) => { const id = ++timerId; timers.push({ id, at: now + ms, cb }); return id; };
-  window.clearTimeout = id => { timers = timers.filter(t => t.id !== id); };
-  window.__step = ms => {
-    now += ms;
-    const due = timers.filter(t => t.at <= now); timers = timers.filter(t => t.at > now);
-    due.forEach(t => t.cb());
-    const list = rafs; rafs = []; list.forEach(cb => cb(now));
-  };
-  window.__ohToneLog = [];
-  for (const [k, v] of Object.entries(storage)) localStorage.setItem(k, JSON.stringify(v));
-}
 
 const STYLE = `
 #adminBadge, #cheatNote, #debug { display: none !important; }
 /* game over card in the video: score and stats only, so the caption fits above it */
 #over [data-trails], #over [data-trail-hint], #over .btns, #over #reason, #over #unlock { display: none !important; }
-#cap.over { top: 15%; }
-#cap { position: fixed; left: 0; right: 0; top: 24%; text-align: center; pointer-events: none; z-index: 50;
-  font: 400 46px/1.15 "Black Han Sans", sans-serif; color: #f6eefc; letter-spacing: 0.01em;
-  text-shadow: 0 4px 0 rgba(23,15,46,0.55), 0 0 28px rgba(23,15,46,0.9); transition: none; }
+#cap.over { top: 7%; }
+/* captions sit on a dark pill so in-game text behind them never collides with the words */
+#cap { position: fixed; left: 50%; top: 24%; transform: translateX(-50%); width: max-content; max-width: 92%;
+  padding: 14px 24px 16px; border-radius: 24px; background: rgba(23,15,46,0.62);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  text-align: center; pointer-events: none; z-index: 50;
+  font: 400 44px/1.15 "Black Han Sans", sans-serif; color: #f6eefc; letter-spacing: 0.01em;
+  text-shadow: 0 3px 0 rgba(23,15,46,0.5); transition: none; }
+#cap:empty { display: none; }
 #cap em { font-style: normal; color: #ffb36b; }
 #end { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
   background: radial-gradient(ellipse at 50% 40%, #3a1d4f, #170f2e 70%); }
@@ -87,7 +67,7 @@ async function runOnce(seed, capture) {
   page.on('pageerror', e => errors.push(e.message));
   await page.addInitScript(pageInit, {
     seed,
-    storage: { oh_best: 41, oh_trail: 1, oh_admin: { autoplay: true, autoplayStopAt: STOP_AT, unlockAll: true } },
+    storage: { oh_best: 41, oh_trail: 1, oh_admin: { autoplay: true, autoplayStopAt: STOP_AT, autoplaySkips: SKIPS, unlockAll: true } },
   });
   await page.goto(url);
   await page.addStyleTag({ content: STYLE });
@@ -97,17 +77,27 @@ async function runOnce(seed, capture) {
   await page.click('#play');
 
   const frames = [];
-  let overAt = null, frame = 0, lastCap = null;
+  let overAt = null, frame = 0, lastCap = null, skipAt = null, zoneAt = null, tonesSeen = 0;
   const total = () => (overAt === null ? MAX_SECONDS : overAt + OVER_HOLD + END_CARD);
   while (frame / FPS < total()) {
     const t = frame / FPS;
     // two 60 Hz game steps per 30 fps video frame
     const st = await page.evaluate(() => {
       window.__step(1000 / 60); window.__step(1000 / 60);
-      return { over: !document.getElementById('over').hidden, score: Number(document.getElementById('score').textContent) };
+      return { over: !document.getElementById('over').hidden, score: Number(document.getElementById('score').textContent), tones: window.__ohToneLog.length };
     });
     if (st.over && overAt === null) overAt = t;
+    if (st.tones > tonesSeen) {
+      const fresh = await page.evaluate(n => window.__ohToneLog.slice(n), tonesSeen);
+      tonesSeen = st.tones;
+      if (skipAt === null && fresh.some(isSkipSound)) skipAt = t;
+      if (zoneAt === null && fresh.some(isZoneSound)) zoneAt = t;
+    }
+    const during = (at, c) => at !== null && t >= at + c.after && t < at + c.after + c.hold;
     let cap = CAPTIONS.find(c => t >= c.from && t < c.to)?.text || '';
+    if (during(skipAt, SKIP_CAPTION)) cap = SKIP_CAPTION.text;
+    if (zoneAt !== null && t >= zoneAt && t < zoneAt + ZONE_CAPTION.after) cap = ''; // keep clear of the zone banner
+    if (during(zoneAt, ZONE_CAPTION)) cap = ZONE_CAPTION.text;
     if (overAt !== null && t >= overAt + 0.3) cap = OVER_CAPTION;
     const showEnd = overAt !== null && t >= overAt + OVER_HOLD;
     if (showEnd) cap = '';
@@ -135,13 +125,14 @@ async function runOnce(seed, capture) {
     final: Number(document.getElementById('final').textContent),
   }));
   await ctx.close();
-  return { seed, seconds: +(frame / FPS).toFixed(1), overAt: overAt && +overAt.toFixed(1), errors, ...result, frames: frame };
+  const r1 = x => x === null ? null : +x.toFixed(1);
+  return { seed, seconds: r1(frame / FPS), overAt: r1(overAt), skipAt: r1(skipAt), zoneAt: r1(zoneAt), errors, ...result, frames: frame };
 }
 
 if (dry) {
   for (let seed = 1; seed <= 8; seed++) {
     const r = await runOnce(seed, false);
-    console.log(`seed ${seed}: game over at ${r.overAt}s, final score ${r.final}, PERFECT ${r.perfects}, length ${r.seconds}s${r.errors.length ? ', errors: ' + r.errors.join(' | ') : ''}`);
+    console.log(`seed ${seed}: first skip ${r.skipAt ?? '-'}s, zone ${r.zoneAt ?? '-'}s, game over ${r.overAt ?? '-'}s, score ${r.final}, PERFECT ${r.perfects}, length ${r.seconds}s${r.errors.length ? ', errors: ' + r.errors.join(' | ') : ''}`);
   }
 } else {
   await rm(work, { recursive: true, force: true });

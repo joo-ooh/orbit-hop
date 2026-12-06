@@ -14,7 +14,7 @@
     "android:dev": "npm run build:dev && npx cap sync android && npx cap open android",
     "art": "python3 scripts/make_art.py",
     "store-shots": "node scripts/screenshots.mjs && python3 scripts/frame_screenshots.py",
-    "shorts": "node scripts/shorts.mjs --seed 5 && python3 scripts/make_shorts_audio.py"
+    "shorts": "node scripts/shorts.mjs --seed 8 && python3 scripts/make_shorts_audio.py"
   },
   "dependencies": {
     "@capacitor/android": "8.5.3",

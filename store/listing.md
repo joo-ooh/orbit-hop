@@ -62,7 +62,7 @@ App Store Connect의 각 칸에 그대로 붙여 넣을 수 있게 정리했어�
 
 ## 스크린샷
 
-`store/screenshots/` 안의 1320×2868 PNG 네 장을 iPhone 6.9" 칸에 순서대로 올리세요. Apple은 6.9" 세트를 작은 화면에도 자동으로 맞춰 씁니다. iPhone 전용으로 설정했기 때문에 iPad 스크린샷은 필요 없어요.
+`store/screenshots/` 안의 1320×2868 PNG 다섯 장(메뉴, PERFECT, 건너뛰기 보너스, 구역, 게임 방법)을 iPhone 6.9" 칸에 순서대로 올리세요. Apple은 6.9" 세트를 작은 화면에도 자동으로 맞춰 씁니다. iPhone 전용으로 설정했기 때문에 iPad 스크린샷은 필요 없어요.
 
 ## 심사 메모 (App Review Information > Notes)
 
