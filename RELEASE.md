@@ -11,9 +11,8 @@
 
 ## 1. 본인 정보로 바꾸기
 
-1. `capacitor.config.json`의 `appId`를 본인 것으로 바꾸세요. 예: `com.hongildong.orbithop`. 전 세계에서 유일해야 하고, 출시 후에는 바꿀 수 없어요.
-2. 같은 값을 Xcode에서도 설정합니다 (3단계에서 안내).
-3. 개인정보처리방침(https://joo-ooh.github.io/orbit-hop/privacy/)과 지원 페이지(https://joo-ooh.github.io/orbit-hop/support/)는 GitHub Pages에 올라가 있어요. 문의 이메일을 바꾸려면 `privacy/index.html`과 `support/index.html`을 고치세요.
+1. 앱 ID(번들 ID)는 **`com.oojoo.orbithop`**으로 정해져 있어요. `capacitor.config.json`과 Xcode 프로젝트에 이미 들어가 있고, 출시 후에는 바꿀 수 없어요.
+2. 개인정보처리방침(https://joo-ooh.github.io/orbit-hop/privacy/)과 지원 페이지(https://joo-ooh.github.io/orbit-hop/support/)는 GitHub Pages에 올라가 있어요. 문의 이메일을 바꾸려면 `privacy/index.html`과 `support/index.html`을 고치세요.
 
 ## 2. Mac에서 프로젝트 열기
 
@@ -26,7 +25,7 @@ npm run ios        # 스토어용으로 빌드하고 Xcode를 엽니다
 ## 3. Xcode 설정 (처음 한 번)
 
 1. 왼쪽에서 **App** 프로젝트 > **TARGETS: App** > **Signing & Capabilities**
-2. **Team**에서 본인 개발자 계정을 고르고, **Bundle Identifier**를 1단계에서 정한 값으로 바꾸세요.
+2. **Team**에서 본인 개발자 계정을 고르세요. **Bundle Identifier**가 `com.oojoo.orbithop`인지 확인만 하면 돼요.
 3. **General** 탭에서 **Version**은 `1.0.0`, **Build**는 `1`로 두세요. 업로드할 때마다 Build 숫자를 1씩 올려야 해요.
 
 이미 설정해 둔 것: iPhone 전용, 세로 화면 고정, 상태 표시줄 숨김, 암호화 수출 규정 질문 자동 응답, 아이콘, 런치 화면, Game Center 기능(capability).

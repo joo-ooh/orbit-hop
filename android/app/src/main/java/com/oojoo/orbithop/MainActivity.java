@@ -1,4 +1,4 @@
-package com.yourname.orbithop;
+package com.oojoo.orbithop;
 
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;

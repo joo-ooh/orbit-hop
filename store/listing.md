@@ -8,7 +8,7 @@ App Store Connect의 각 칸에 그대로 붙여 넣을 수 있게 정리했어�
 |---|---|
 | 앱 이름 (30자) | 궤도점프: 원터치 우주 점프 |
 | 부제목 (30자) | 탭 한 번으로 행성을 건너요 |
-| 번들 ID | `com.yourname.orbithop` → 본인 것으로 변경 |
+| 번들 ID | `com.oojoo.orbithop` |
 | SKU | ORBITHOP001 |
 | 기본 언어 | 한국어 |
 | 1차 카테고리 | 게임 > 아케이드 |

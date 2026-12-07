@@ -22,9 +22,9 @@ Android 앱은 **GitHub가 대신 빌드**해요. `main`에 올릴 때마다 Git
 - 친구, 가족, 동료 12명 이상의 Gmail 주소를 미리 모아 두세요. 여유 있게 15~20명을 권해요.
 - 14일 동안 테스터가 앱을 지우지 않고 가끔 실행해 주면 좋아요.
 
-## 2. 패키지 이름 정하기
+## 2. 패키지 이름
 
-`capacitor.config.json`의 `appId`, `android/app/build.gradle`의 `namespace`와 `applicationId`가 모두 `com.yourname.orbithop`이에요. iOS 번들 ID와 같은 값으로 세 곳을 바꾸세요. **처음 업로드한 뒤에는 바꿀 수 없어요.** 바꾸기 어려우면 정한 이름을 알려주세요. 제가 바꿔 드릴게요 (Java 폴더 이름도 같이 바뀌어야 해요).
+패키지 이름은 **`com.oojoo.orbithop`**으로 정해져 있어요 (iOS 번들 ID와 같음). **처음 업로드한 뒤에는 바꿀 수 없어요.**
 
 ## 3. 업로드 키 만들기 (한 번만)
 
