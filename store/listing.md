@@ -15,7 +15,7 @@ App Store Connect의 각 칸에 그대로 붙여 넣을 수 있게 정리했어�
 | 2차 카테고리 | 게임 > 캐주얼 |
 | 연령 등급 | 4+ (설문에서 모든 항목 "없음") |
 | 가격 | 무료 |
-| 저작권 | 2026 본인 이름 |
+| 저작권 | `2026 본인 이름` (예: 2026 Hong Gildong). App Store에 그대로 표시돼요 |
 
 ## 프로모션 텍스트 (170자, 심사 없이 언제든 수정 가능)
 
@@ -31,14 +31,17 @@ App Store Connect의 각 칸에 그대로 붙여 넣을 수 있게 정리했어�
 • 화면 아무 곳이나 탭하면 지금 도는 방향 그대로 날아가요
 • 다음 행성의 점선 궤도 안으로 들어가면 성공
 • 궤도 가장자리를 스치듯 들어가면 PERFECT, 연속으로 성공하면 점수가 커져요
+• 다음 행성을 건너뛰고 그 너머에 착지하면 보너스 점수
 • 행성 바깥의 링이 사라지기 전에 뛰어야 해요
 
 ■ 이런 게임이에요
 • 규칙은 10초면 익히고, 기록은 계속 갱신하고 싶어지는 게임
+• 10행성마다 하늘과 음악이 바뀌는 10개의 우주 구역
 • 올라갈수록 행성은 작아지고, 회전은 빨라지고, 행성이 좌우로 움직이기 시작해요
 • Game Center 랭킹으로 친구와 전 세계 플레이어와 점수 경쟁
 • 점수에 따라 열리는 다섯 가지 꼬리 색상
-• 콤보마다 높아지는 효과음과 손끝에 전해지는 진동
+• 콤보마다 높아지는 효과음, 잔잔한 배경 음악, 손끝에 전해지는 진동
+• 눈이 편한 색감, 화면 효과를 줄이는 설정
 • 인터넷 연결 없이 플레이할 수 있어요
 • 광고 없음, 회원가입 없음, 개인정보 수집 없음
 
@@ -68,15 +71,15 @@ App Store Connect의 각 칸에 그대로 붙여 넣을 수 있게 정리했어�
 
 ## 심사 메모 (App Review Information > Notes)
 
-로그인이 없는 오프라인 게임입니다. 첫 화면에서 "게임 시작"을 누르고, 화면을 탭해 다음 행성의 궤도로 점프하면 됩니다.
-This is an offline game with no login. Tap "게임 시작" (Start) on the first screen, then tap anywhere to jump to the next planet's orbit.
+This is an offline game with no login. The app follows the device language (Korean on Korean devices, English otherwise). Tap "Play" ("게임 시작" in Korean) on the first screen, then tap anywhere to jump to the next planet's orbit. The leaderboard uses Game Center (leaderboard ID orbithop.best).
+로그인이 없는 오프라인 게임입니다. 기기 언어를 따라 한국어 또는 영어로 표시됩니다. 첫 화면에서 "게임 시작"(영어: Play)을 누르고, 화면을 탭해 다음 행성의 궤도로 점프하면 됩니다.
 
 ---
 
-# English listing (optional second language)
+# English (U.S.) listing
 
 - **Name**: Orbit Hop: One-Tap Space Jump
-- **Subtitle**: Tap once to leap between worlds
+- **Subtitle**: One tap to hop between worlds
 - **Promotional text**: One finger is all it takes. Circle a planet, tap, and fly to the next orbit. Graze the edge for a PERFECT combo.
 - **Keywords**: orbit,planet,space,jump,one tap,hyper casual,arcade,timing,offline,casual,reflex,combo
 - **Description**:
@@ -89,14 +92,17 @@ HOW TO PLAY
 • Tap anywhere to launch in the direction you are moving
 • Enter the next planet's dotted orbit to land
 • Graze the edge for a PERFECT; chain them for bigger scores
+• Skip a planet and land on the one beyond it for bonus points
 • Jump before the ring around your planet runs out
 
 FEATURES
 • Learn it in seconds, chase your best score for weeks
+• 10 cosmic zones: the sky and music change every 10 planets
 • Planets shrink, spin faster and start drifting as you climb
 • Game Center leaderboard to compete with friends and players worldwide
 • Five trail colors to unlock
-• Combo sounds that rise with every PERFECT, plus haptic feedback
+• Combo sounds that rise with every PERFECT, calm background music and haptic feedback
+• Easy-on-the-eyes colors and a setting to reduce screen effects
 • Plays offline
 • No ads, no account, no data collected
 
