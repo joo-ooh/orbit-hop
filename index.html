@@ -204,27 +204,27 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--apricot); o
 <div class="hud">
   <div>
     <div class="score" id="score" hidden>0</div>
-    <div class="best" id="runInfo" hidden><span id="bestHud">최고 0</span><span class="sep">·</span><span id="timeHud" aria-label="플레이 시간">0:00</span></div>
+    <div class="best" id="runInfo" hidden><span id="bestHud">최고 0</span><span class="sep">·</span><span id="timeHud" aria-label="플레이 시간" data-t-label="time">0:00</span></div>
     <div class="badge" id="adminBadge" hidden>운영자 모드</div>
   </div>
   <div class="hud-right">
-    <button class="icon-btn" id="pause" aria-label="일시정지" hidden>II</button>
-    <button class="icon-btn" id="settingsBtn">설정</button>
+    <button class="icon-btn" id="pause" aria-label="일시정지" data-t-label="pause" hidden>II</button>
+    <button class="icon-btn" id="settingsBtn" data-t="settings">설정</button>
   </div>
 </div>
 
 <!-- Main menu -->
 <div class="screen" id="menu">
-  <div class="eyebrow">Orbit Hop</div>
-  <h1 class="title" id="title">궤도<br>점프</h1>
-  <div class="menu-best">최고 기록 <b id="menuBest">0</b></div>
+  <div class="eyebrow" data-t="tagline">Orbit Hop</div>
+  <h1 class="title" id="title" data-t-html="titleHtml">궤도<br>점프</h1>
+  <div class="menu-best"><span data-t="bestRecord">최고 기록</span> <b id="menuBest">0</b></div>
   <div class="card">
     <div class="btns">
-      <button class="cta" id="play">게임 시작</button>
-      <button class="ghost" id="howBtn">게임 방법</button>
-      <button class="ghost" id="rankMenu" hidden>랭킹</button>
+      <button class="cta" id="play" data-t="play">게임 시작</button>
+      <button class="ghost" id="howBtn" data-t="howTo">게임 방법</button>
+      <button class="ghost" id="rankMenu" data-t="leaderboard" hidden>랭킹</button>
     </div>
-    <div class="section-label">꼬리 색상</div>
+    <div class="section-label" data-t="trailColor">꼬리 색상</div>
     <div class="trails" data-trails></div>
     <div class="hint" data-trail-hint></div>
   </div>
@@ -233,15 +233,15 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--apricot); o
 <!-- How to play -->
 <div class="screen dim" id="how" hidden>
   <div class="card">
-    <div class="eyebrow">게임 방법</div>
+    <div class="eyebrow" data-t="howTo">게임 방법</div>
     <ol class="howto">
-      <li><span>1</span><span>화면을 탭하면 도는 방향 그대로 궤도를 벗어나 직선으로 날아가요.</span></li>
-      <li><span>2</span><span>다음 행성의 점선 궤도 안으로 들어가면 착지 성공이에요.</span></li>
-      <li><span>3</span><span>궤도 가장자리를 스치듯 들어가면 PERFECT. 연속으로 성공하면 점수가 커져요.</span></li>
-      <li><span>4</span><span>다음 행성을 건너뛰고 그 너머 행성에 바로 착지하면 보너스 점수를 받아요.</span></li>
-      <li><span>5</span><span>행성 바깥의 링이 다 줄어들기 전에 뛰어야 해요. 다 줄어들면 게임이 끝나요.</span></li>
+      <li><span>1</span><span data-t="how1">화면을 탭하면 도는 방향 그대로 궤도를 벗어나 직선으로 날아가요.</span></li>
+      <li><span>2</span><span data-t="how2">다음 행성의 점선 궤도 안으로 들어가면 착지 성공이에요.</span></li>
+      <li><span>3</span><span data-t="how3">궤도 가장자리를 스치듯 들어가면 PERFECT. 연속으로 성공하면 점수가 커져요.</span></li>
+      <li><span>4</span><span data-t="how4">다음 행성을 건너뛰고 그 너머 행성에 바로 착지하면 보너스 점수를 받아요.</span></li>
+      <li><span>5</span><span data-t="how5">행성 바깥의 링이 다 줄어들기 전에 뛰어야 해요. 다 줄어들면 게임이 끝나요.</span></li>
     </ol>
-    <button class="cta" id="howClose">알겠어요</button>
+    <button class="cta" id="howClose" data-t="gotIt">알겠어요</button>
   </div>
 </div>
 
@@ -251,16 +251,16 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--apricot); o
   <div class="card">
     <div class="eyebrow" id="panelTitle">일시정지</div>
     <div class="settings">
-      <button class="setting" id="setSound" role="switch" aria-checked="true"><span><b>소리</b><small>효과음과 배경 음악</small></span><i aria-hidden="true"></i></button>
-      <button class="setting" id="setVibe" role="switch" aria-checked="true"><span><b>진동</b><small>착지할 때 손끝으로 느끼는 진동</small></span><i aria-hidden="true"></i></button>
-      <button class="setting" id="setCalm" role="switch" aria-checked="false"><span><b>효과 줄이기</b><small id="calmNote">화면 흔들림, 번쩍임, 슬로모션을 꺼요</small></span><i aria-hidden="true"></i></button>
+      <button class="setting" id="setSound" role="switch" aria-checked="true"><span><b data-t="sound">소리</b><small data-t="soundNote">효과음과 배경 음악</small></span><i aria-hidden="true"></i></button>
+      <button class="setting" id="setVibe" role="switch" aria-checked="true"><span><b data-t="vibration">진동</b><small data-t="vibrationNote">착지할 때 손끝으로 느끼는 진동</small></span><i aria-hidden="true"></i></button>
+      <button class="setting" id="setCalm" role="switch" aria-checked="false"><span><b data-t="calm">효과 줄이기</b><small id="calmNote">화면 흔들림, 번쩍임, 슬로모션을 꺼요</small></span><i aria-hidden="true"></i></button>
     </div>
     <div class="btns" id="pauseBtns">
-      <button class="cta" id="resume">계속하기</button>
-      <button class="ghost" id="pauseMenu">메뉴로</button>
+      <button class="cta" id="resume" data-t="resume">계속하기</button>
+      <button class="ghost" id="pauseMenu" data-t="toMenu">메뉴로</button>
     </div>
     <div class="btns" id="settingsBtns" hidden>
-      <button class="cta" id="settingsClose">닫기</button>
+      <button class="cta" id="settingsClose" data-t="close">닫기</button>
     </div>
   </div>
 </div>
@@ -268,23 +268,23 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--apricot); o
 <!-- Game over -->
 <div class="screen" id="over" hidden>
   <div class="card">
-    <div class="eyebrow">이번 기록</div>
+    <div class="eyebrow" data-t="thisRun">이번 기록</div>
     <div class="final" id="final">0</div>
-    <div class="record" id="record" hidden>새 최고 기록!</div>
+    <div class="record" id="record" data-t="newBest" hidden>새 최고 기록!</div>
     <div class="reason" id="reason" hidden></div>
     <div class="note" id="cheatNote" hidden>운영자 설정을 켠 판이라 기록은 저장되지 않았어요</div>
     <div class="stats">
-      <div class="stat"><b id="bestOut">0</b><span>최고 점수</span></div>
+      <div class="stat"><b id="bestOut">0</b><span data-t="bestScore">최고 점수</span></div>
       <div class="stat"><b id="perfOut">0</b><span>PERFECT</span></div>
-      <div class="stat"><b id="timeOut">0:00</b><span>플레이 시간</span></div>
+      <div class="stat"><b id="timeOut">0:00</b><span data-t="time">플레이 시간</span></div>
     </div>
     <div class="unlock" id="unlock" hidden></div>
     <div class="trails" data-trails></div>
     <div class="hint" data-trail-hint></div>
     <div class="btns">
-      <button class="cta" id="retry">다시 도전</button>
-      <button class="ghost" id="rankOver" hidden>랭킹 보기</button>
-      <button class="ghost" id="overMenu">메뉴로</button>
+      <button class="cta" id="retry" data-t="retry">다시 도전</button>
+      <button class="ghost" id="rankOver" data-t="viewLeaderboard" hidden>랭킹 보기</button>
+      <button class="ghost" id="overMenu" data-t="toMenu">메뉴로</button>
     </div>
   </div>
 </div>
@@ -355,6 +355,64 @@ const SAVE_KEYS = ['oh_best', 'oh_trail', 'oh_muted', 'oh_vibe', 'oh_calm', 'oh_
 // must match the leaderboard ID created in App Store Connect
 const LEADERBOARD_ID = 'orbithop.best';
 
+// Game text in Korean and English. The game follows the phone's language: Korean phones get Korean,
+// every other language gets English. (The operator panel stays in Korean: only the developer sees it.)
+const LANG = /^ko\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'ko' : 'en';
+const TEXT = {
+  ko: {
+    tagline: 'Orbit Hop', titleHtml: '궤도<br>점프', bestRecord: '최고 기록', bestHud: '최고 {n}',
+    play: '게임 시작', howTo: '게임 방법', leaderboard: '랭킹', viewLeaderboard: '랭킹 보기', trailColor: '꼬리 색상',
+    how1: '화면을 탭하면 도는 방향 그대로 궤도를 벗어나 직선으로 날아가요.',
+    how2: '다음 행성의 점선 궤도 안으로 들어가면 착지 성공이에요.',
+    how3: '궤도 가장자리를 스치듯 들어가면 PERFECT. 연속으로 성공하면 점수가 커져요.',
+    how4: '다음 행성을 건너뛰고 그 너머 행성에 바로 착지하면 보너스 점수를 받아요.',
+    how5: '행성 바깥의 링이 다 줄어들기 전에 뛰어야 해요. 다 줄어들면 게임이 끝나요.',
+    gotIt: '알겠어요', pause: '일시정지', paused: '일시정지', settings: '설정',
+    sound: '소리', soundNote: '효과음과 배경 음악', vibration: '진동', vibrationNote: '착지할 때 손끝으로 느끼는 진동',
+    calm: '효과 줄이기', calmNote: '화면 흔들림, 번쩍임, 슬로모션을 꺼요', calmNoteOs: '기기 설정에서 "동작 줄이기"가 켜져 있어서 항상 켜져 있어요',
+    resume: '계속하기', toMenu: '메뉴로', close: '닫기',
+    thisRun: '이번 기록', newBest: '새 최고 기록!', bestScore: '최고 점수', time: '플레이 시간', retry: '다시 도전',
+    trails: ['살구', '민트', '라벤더', '태양', '오로라'],
+    trailUnlocked: '새 꼬리 해금: {name}', trailLocked: '{name} (최고 {n}점에 해금)',
+    trailNext: "다음 꼬리 '{name}'까지 {n}점", trailAll: '모든 꼬리를 모았어요',
+    gcSignIn: '설정 앱에서 Game Center에 로그인하면 랭킹을 볼 수 있어요', gcFail: '랭킹을 열지 못했어요. 잠시 후 다시 시도해 주세요',
+    skip1: '더블 점프!', skip2: '트리플 점프!', skipN: '{n}칸 점프!',
+    zone: '구역 {n}',
+    zones: ['궤도 입문', '청록 성운', '노을 성단', '심해 은하', '황금 고리', '오로라 띠', '얼음 행성대', '숲빛 성운', '자수정 협곡', '은하 중심'],
+    dieTime: '시간이 다 됐어요. 링이 사라지기 전에 뛰어야 해요', dieMiss: '궤도를 놓쳤어요. 다음 행성의 점선 안으로 들어가야 해요',
+  },
+  en: {
+    tagline: 'One-tap space jump', titleHtml: 'Orbit<br>Hop', bestRecord: 'Best', bestHud: 'Best {n}',
+    play: 'Play', howTo: 'How to play', leaderboard: 'Leaderboard', viewLeaderboard: 'Leaderboard', trailColor: 'Trail color',
+    how1: 'Tap anywhere to break orbit and fly straight in the direction you are moving.',
+    how2: "Land inside the next planet's dotted orbit.",
+    how3: 'Graze the edge of the orbit for a PERFECT. Chain them for bigger scores.',
+    how4: 'Skip the next planet and land on the one beyond it for bonus points.',
+    how5: 'Jump before the ring around your planet runs out, or the game ends.',
+    gotIt: 'Got it', pause: 'Pause', paused: 'Paused', settings: 'Settings',
+    sound: 'Sound', soundNote: 'Sound effects and music', vibration: 'Vibration', vibrationNote: 'A light buzz when you land',
+    calm: 'Reduce effects', calmNote: 'Turns off screen shake, flashes and slow motion', calmNoteOs: 'Always on because Reduce Motion is on in your device settings',
+    resume: 'Resume', toMenu: 'Menu', close: 'Close',
+    thisRun: 'This run', newBest: 'New best!', bestScore: 'Best', time: 'Time', retry: 'Try again',
+    trails: ['Apricot', 'Mint', 'Lavender', 'Sun', 'Aurora'],
+    trailUnlocked: 'New trail unlocked: {name}', trailLocked: '{name} (unlocks at a best of {n})',
+    trailNext: "{n} more points to unlock '{name}'", trailAll: 'You have unlocked every trail',
+    gcSignIn: 'Sign in to Game Center in the Settings app to see the leaderboard', gcFail: "Couldn't open the leaderboard. Please try again in a moment",
+    skip1: 'DOUBLE JUMP!', skip2: 'TRIPLE JUMP!', skipN: '{n}× JUMP!',
+    zone: 'ZONE {n}',
+    zones: ['First Orbit', 'Teal Nebula', 'Dusk Cluster', 'Deep Sea Galaxy', 'Golden Ring', 'Aurora Belt', 'Ice Planet Belt', 'Forest Nebula', 'Amethyst Canyon', 'Galactic Core'],
+    dieTime: "Time's up. Jump before the ring runs out", dieMiss: "Missed the orbit. Land inside the next planet's dotted line",
+  },
+};
+// T('trailNext', { name, n }) fills {name} and {n}
+const T = (key, vars = {}) => String(TEXT[LANG][key] ?? TEXT.ko[key]).replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+function applyText() {
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = T(el.dataset.t); });
+  document.querySelectorAll('[data-t-html]').forEach(el => { el.innerHTML = T(el.dataset.tHtml); });
+  document.querySelectorAll('[data-t-label]').forEach(el => { el.setAttribute('aria-label', T(el.dataset.tLabel)); });
+}
+
 function game() {
   const cv = document.getElementById('c');
   const ctx = cv.getContext('2d');
@@ -371,11 +429,11 @@ function game() {
 
   // Trail skins, unlocked by best score
   const TRAILS = [
-    { name: '살구', need: 0, c: ['#ffb36b', '#ff6f91'] },
-    { name: '민트', need: 10, c: ['#7af0c8', '#3fb6ff'] },
-    { name: '라벤더', need: 25, c: ['#c7a0ff', '#ff8be0'] },
-    { name: '태양', need: 50, c: ['#fff27a', '#ff7a3d'] },
-    { name: '오로라', need: 100, c: ['#7affd4', '#b47aff'] },
+    { name: TEXT[LANG].trails[0], need: 0, c: ['#ffb36b', '#ff6f91'] },
+    { name: TEXT[LANG].trails[1], need: 10, c: ['#7af0c8', '#3fb6ff'] },
+    { name: TEXT[LANG].trails[2], need: 25, c: ['#c7a0ff', '#ff8be0'] },
+    { name: TEXT[LANG].trails[3], need: 50, c: ['#fff27a', '#ff7a3d'] },
+    { name: TEXT[LANG].trails[4], need: 100, c: ['#7affd4', '#b47aff'] },
   ];
   const PLANET_HUES = [['#ff9f7a', '#c2456b'], ['#8fd3ff', '#3b5bd6'], ['#b6f28a', '#2f9e78'], ['#ffd36e', '#e0723a'], ['#e3a6ff', '#7646c9'], ['#ff8fb6', '#b23a7a']];
 
@@ -406,16 +464,16 @@ function game() {
   // Colors stay easy on the eyes on a screen you stare at: saturation 50% or less (reds and oranges 35% or less)
   // and lightness 20% or less. After zone 10 the cycle starts again.
   const ZONES = [
-    { name: '궤도 입문', top: [265, 50, 11], bot: [290, 46, 20], key: 0 },
-    { name: '청록 성운', top: [200, 50, 10], bot: [178, 42, 17], key: 2 },
-    { name: '노을 성단', top: [330, 28, 10], bot: [15, 30, 16], key: -3 },
-    { name: '심해 은하', top: [228, 50, 9], bot: [250, 45, 18], key: 5 },
-    { name: '황금 고리', top: [35, 35, 9], bot: [320, 25, 16], key: -2 },
-    { name: '오로라 띠', top: [160, 45, 9], bot: [275, 42, 18], key: 3 },
-    { name: '얼음 행성대', top: [205, 32, 12], bot: [222, 28, 20], key: 1 },
-    { name: '숲빛 성운', top: [140, 32, 8], bot: [172, 30, 15], key: -4 },
-    { name: '자수정 협곡', top: [285, 40, 10], bot: [312, 32, 17], key: 4 },
-    { name: '은하 중심', top: [240, 30, 7], bot: [258, 34, 14], key: -1 },
+    { name: TEXT[LANG].zones[0], top: [265, 50, 11], bot: [290, 46, 20], key: 0 },
+    { name: TEXT[LANG].zones[1], top: [200, 50, 10], bot: [178, 42, 17], key: 2 },
+    { name: TEXT[LANG].zones[2], top: [330, 28, 10], bot: [15, 30, 16], key: -3 },
+    { name: TEXT[LANG].zones[3], top: [228, 50, 9], bot: [250, 45, 18], key: 5 },
+    { name: TEXT[LANG].zones[4], top: [35, 35, 9], bot: [320, 25, 16], key: -2 },
+    { name: TEXT[LANG].zones[5], top: [160, 45, 9], bot: [275, 42, 18], key: 3 },
+    { name: TEXT[LANG].zones[6], top: [205, 32, 12], bot: [222, 28, 20], key: 1 },
+    { name: TEXT[LANG].zones[7], top: [140, 32, 8], bot: [172, 30, 15], key: -4 },
+    { name: TEXT[LANG].zones[8], top: [285, 40, 10], bot: [312, 32, 17], key: 4 },
+    { name: TEXT[LANG].zones[9], top: [240, 30, 7], bot: [258, 34, 14], key: -1 },
   ];
   const zoneOf = n => Math.floor(n / 10);
   const zoneInfo = z => ZONES[z % ZONES.length];
@@ -528,10 +586,10 @@ function game() {
   }
   async function openLeaderboard() {
     if (gcState !== 'on' && !(await gcSignIn())) {
-      toast('설정 앱에서 Game Center에 로그인하면 랭킹을 볼 수 있어요');
+      toast(T('gcSignIn'));
       return;
     }
-    gc.showLeaderboard({ leaderboardId: LEADERBOARD_ID }).catch(() => toast('랭킹을 열지 못했어요. 잠시 후 다시 시도해 주세요'));
+    gc.showLeaderboard({ leaderboardId: LEADERBOARD_ID }).catch(() => toast(T('gcFail')));
   }
 
   // ---------- World ----------
@@ -641,7 +699,7 @@ function game() {
     const tc = TRAILS[trailIdx].c;
     if (skipped) {
       sfx.skip(skipped); haptic('heavy'); shake = 9; flash = 0.45; slowmo = 0.18;
-      floatText(p.x, p.y - p.orbitR - 44 * U, skipped === 1 ? '더블 점프!' : skipped === 2 ? '트리플 점프!' : `${skipped + 1}칸 점프!`, '#7af0c8', true, 0.5);
+      floatText(p.x, p.y - p.orbitR - 44 * U, skipped === 1 ? T('skip1') : skipped === 2 ? T('skip2') : T('skipN', { n: skipped + 1 }), '#7af0c8', true, 0.5);
       floatText(p.x, p.y - p.orbitR - 16 * U, `+${gain}`, '#f6eefc', false, 0.5);
       shockwave(p, '#7af0c8', 3.2); shockwave(p, tc[0], 2.4, 0.15);
       burst(player.x, player.y, ['#fff', '#7af0c8', ...tc], 40, 260);
@@ -653,7 +711,7 @@ function game() {
     // entering a new zone: banner, chime and a new key for the music
     if (zoneOf(p.n) > zoneOf(prevN)) {
       const z = zoneInfo(zoneOf(p.n));
-      banner = { title: `구역 ${zoneOf(p.n) + 1}`, name: z.name, life: 2.6 };
+      banner = { title: T('zone', { n: zoneOf(p.n) + 1 }), name: z.name, life: 2.6 };
       musicKey = z.key;
       sfx.zone();
     }
@@ -751,7 +809,7 @@ function game() {
     if (unlocked.length) {
       const t = unlocked[unlocked.length - 1];
       trailIdx = TRAILS.indexOf(t); store.set('oh_trail', trailIdx);
-      $('unlock').textContent = `새 꼬리 해금: ${t.name}`;
+      $('unlock').textContent = T('trailUnlocked', { name: t.name });
       $('unlock').hidden = false;
     } else $('unlock').hidden = true;
     renderTrails(); syncBest();
@@ -769,18 +827,18 @@ function game() {
         b.style.background = `linear-gradient(135deg, ${t.c[0]}, ${t.c[1]})`;
         b.disabled = !trailUnlocked(t);
         b.setAttribute('aria-pressed', String(i === trailIdx));
-        b.setAttribute('aria-label', trailUnlocked(t) ? t.name : `${t.name} (최고 ${t.need}점에 해금)`);
+        b.setAttribute('aria-label', trailUnlocked(t) ? t.name : T('trailLocked', { name: t.name, n: t.need }));
         b.addEventListener('click', () => { trailIdx = i; store.set('oh_trail', i); sfx.click(); renderTrails(); });
         box.appendChild(b);
       });
     });
     const next = TRAILS.find(t => !trailUnlocked(t));
     document.querySelectorAll('[data-trail-hint]').forEach(h => {
-      h.textContent = next ? `다음 꼬리 '${next.name}'까지 ${next.need - best}점` : '모든 꼬리를 모았어요';
+      h.textContent = next ? T('trailNext', { name: next.name, n: next.need - best }) : T('trailAll');
     });
   }
   function syncBest() {
-    $('bestHud').textContent = `최고 ${best}`;
+    $('bestHud').textContent = T('bestHud', { n: best });
     $('menuBest').textContent = best;
   }
   let toastT;
@@ -900,7 +958,7 @@ function game() {
           const left = 1 - player.timer / p.life;
           if (player.timer < lastTick) lastTick = 0; // the ring restarted on a new planet
           if (p.life < 50 && left < 0.3 && player.timer - lastTick > (left < 0.12 ? 0.16 : 0.3)) { lastTick = player.timer; sfx.tick(); }
-          if (player.timer >= p.life) die('시간이 다 됐어요. 링이 사라지기 전에 뛰어야 해요');
+          if (player.timer >= p.life) die(T('dieTime'));
         }
         if (state === 'play' && admin.autoplay && player.mode === 'orbit') autopilot();
       } else {
@@ -911,7 +969,7 @@ function game() {
         }
         if (player.mode === 'fly') {
           const sy = player.y - cam.y;
-          if (player.x < -30 || player.x > W + 30 || sy < -60 || sy > H + 60 || player.flyT > 2.5) die('궤도를 놓쳤어요. 다음 행성의 점선 안으로 들어가야 해요');
+          if (player.x < -30 || player.x > W + 30 || sy < -60 || sy > H + 60 || player.flyT > 2.5) die(T('dieMiss'));
         }
       }
     }
@@ -1137,7 +1195,7 @@ function game() {
   // ---------- Settings panel (pause during a run, Settings elsewhere) ----------
   let settingsReturn = null; // the screen to go back to when Settings was opened outside a run
   function panelMode(mode) {
-    $('panelTitle').textContent = mode === 'pause' ? '일시정지' : '설정';
+    $('panelTitle').textContent = mode === 'pause' ? T('paused') : T('settings');
     $('pauseBtns').hidden = mode !== 'pause';
     $('settingsBtns').hidden = mode === 'pause';
   }
@@ -1153,7 +1211,7 @@ function game() {
     $('setVibe').setAttribute('aria-checked', String(vibe));
     $('setCalm').setAttribute('aria-checked', String(calmFx()));
     $('setCalm').disabled = osReduced;
-    $('calmNote').textContent = osReduced ? '기기 설정에서 "동작 줄이기"가 켜져 있어서 항상 켜져 있어요' : '화면 흔들림, 번쩍임, 슬로모션을 꺼요';
+    $('calmNote').textContent = osReduced ? T('calmNoteOs') : T('calmNote');
     document.body.classList.toggle('calm', calmFx());
   }
   $('setSound').addEventListener('click', () => {
@@ -1172,6 +1230,7 @@ function game() {
   $('rankMenu').addEventListener('click', openLeaderboard);
   $('rankOver').addEventListener('click', openLeaderboard);
   gcSignIn();
+  applyText();
   resize(); syncSettings(); syncBest(); syncAdminUi();
   reset(0); // menu shows a live orbit in the background
   if (OPERATOR && location.hash === '#admin') openAdmin();

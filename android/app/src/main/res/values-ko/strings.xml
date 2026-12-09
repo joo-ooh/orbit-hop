@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Korean phones: home screen name. Every other language uses values/strings.xml (English). -->
+<resources>
+    <string name="app_name">궤도점프</string>
+    <string name="title_activity_main">궤도점프</string>
+</resources>

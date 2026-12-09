@@ -98,4 +98,4 @@ FEATURES
 • Plays offline
 • No ads, no account, no data collected
 
-Note: the in-game text is Korean only. If you add this English listing, Apple may expect English UI; add an English translation of the game first or leave this listing out.
+The game itself is in Korean and English (it follows the phone's language; every language other than Korean gets English), so this listing matches what English-speaking players see.
