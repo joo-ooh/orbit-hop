@@ -76,6 +76,16 @@ App Store Connect의 iPhone 칸은 **"Dynamic Island 지원 iPhone (중형 디�
 - 6.9인치(1320×2868) 칸이 따로 보이면 `store/screenshots/`와 `store/screenshots/en/` 바로 아래 파일을 쓰면 돼요.
 - iPhone 전용 앱이라 iPad, Apple Watch 칸은 비워 두세요.
 
+## 헤더 및 검색 결과 이미지 (선택)
+
+App Store 상품 페이지 위쪽과 검색 결과에 나오는 큰 그림이에요. 글자가 없어서 한국어/영어 페이지에 같은 파일을 쓰면 돼요. 다시 만들려면 `npm run store-art`.
+
+| 칸 | 파일 |
+|---|---|
+| 헤더 | `store/app-store-art/header-3840x1646.png` |
+| 검색 결과 | `store/app-store-art/search-3840x2560.png` |
+| 두 곳 모두에 쓰는 이미지(유니버설)를 고를 수 있으면 | `store/app-store-art/universal-5244x2950.png` |
+
 ## 심사 메모 (App Review Information > Notes)
 
 This is an offline game with no login. The app follows the device language (Korean on Korean devices, English otherwise). Tap "Play" ("게임 시작" in Korean) on the first screen, then tap anywhere to jump to the next planet's orbit. The leaderboard uses Game Center (leaderboard ID orbithop.best).
