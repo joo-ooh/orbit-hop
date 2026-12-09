@@ -65,9 +65,16 @@ App Store Connect의 각 칸에 그대로 붙여 넣을 수 있게 정리했어�
 
 ## 스크린샷
 
-`store/screenshots/` 안의 1320×2868 PNG 다섯 장(메뉴, PERFECT, 건너뛰기 보너스, 구역, 게임 방법)을 iPhone 6.9" 칸에 순서대로 올리세요. Apple은 6.9" 세트를 작은 화면에도 자동으로 맞춰 씁니다. iPhone 전용으로 설정했기 때문에 iPad 스크린샷은 필요 없어요.
+App Store Connect의 iPhone 칸은 **"Dynamic Island 지원 iPhone (중형 디스플레이)"**를 고르고, 아래 폴더의 PNG 다섯 장(메뉴, PERFECT, 건너뛰기 보너스, 구역, 게임 방법)을 순서대로 올리세요. 크기는 1206×2622이에요.
 
-영어(미국) 페이지에는 `store/screenshots/en/`의 영어판 다섯 장을 올리세요. 화면 속 게임 글자와 위쪽 문구가 모두 영어예요.
+| 언어 | 폴더 |
+|---|---|
+| 한국어 | `store/screenshots/6.3/` |
+| 영어(미국) | `store/screenshots/en/6.3/` |
+
+- 폴더 안의 `preview.png`는 미리보기용이라 올리지 마세요.
+- 6.9인치(1320×2868) 칸이 따로 보이면 `store/screenshots/`와 `store/screenshots/en/` 바로 아래 파일을 쓰면 돼요.
+- iPhone 전용 앱이라 iPad, Apple Watch 칸은 비워 두세요.
 
 ## 심사 메모 (App Review Information > Notes)
 

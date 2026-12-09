@@ -18,7 +18,13 @@ OUT = ROOT / "store/screenshots" / SUB
 FONT = ROOT / "resources/fonts/BlackHanSans-Regular.ttf"
 
 # output sets: App Store (iPhone 6.9") and Google Play (phone, at most 2:1)
-SIZES = {"app-store": (1320, 2868, OUT), "google-play": (1080, 1920, ROOT / "store/play/screenshots" / SUB)}
+# App Store Connect now asks for the "medium" Dynamic Island iPhone size (6.3", 1206x2622);
+# the 6.9" set (1320x2868) stays for when that slot is offered
+SIZES = {
+    "app-store-6.9": (1320, 2868, OUT),
+    "app-store-6.3": (1206, 2622, OUT / "6.3"),
+    "google-play": (1080, 1920, ROOT / "store/play/screenshots" / SUB),
+}
 TOP, BOTTOM = (58, 29, 79), (23, 15, 46)
 INK, APRICOT = (246, 238, 252), (255, 179, 107)
 
