@@ -1,4 +1,6 @@
-// Captures raw store screenshots (iPhone 6.9" portrait, 1320x2868) into store/screenshots/raw/.
+// Captures raw store screenshots (iPhone 6.9" portrait, 1320x2868) into store/screenshots/raw/<lang>/.
+//   node scripts/screenshots.mjs            Korean (default)
+//   node scripts/screenshots.mjs --lang en  English (the game follows the browser language)
 // Gameplay runs on the test build with operator autoplay and a virtual clock, so each shot catches an
 // exact moment (a PERFECT, a skip landing, a zone change); operator UI is hidden. Afterwards www/ is
 // rebuilt as the store build. Then run scripts/frame_screenshots.py (or `npm run store-shots`).
@@ -10,7 +12,10 @@ import { chromium } from 'playwright';
 import { serveWww, pageInit, isSkipSound, isZoneSound, isPerfectSound } from './capture-kit.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const out = join(root, 'store/screenshots/raw');
+const lang = process.argv.includes('--lang') ? process.argv[process.argv.indexOf('--lang') + 1] : 'ko';
+const locale = { ko: 'ko-KR', en: 'en-US' }[lang];
+if (!locale) throw new Error(`unknown --lang ${lang}`);
+const out = join(root, 'store/screenshots/raw', lang);
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 execFileSync('node', [join(root, 'scripts/build.mjs'), '--dev'], { stdio: 'inherit' });
@@ -20,7 +25,7 @@ const HIDE_OPERATOR = '#adminBadge, #cheatNote, #debug { display: none !importan
 const errors = [];
 
 async function newPage({ seed = 1, admin = {}, best = 37 }) {
-  const ctx = await browser.newContext({ viewport: { width: 440, height: 956 }, deviceScaleFactor: 3, hasTouch: true, isMobile: true });
+  const ctx = await browser.newContext({ viewport: { width: 440, height: 956 }, deviceScaleFactor: 3, hasTouch: true, isMobile: true, locale });
   const page = await ctx.newPage();
   page.on('pageerror', e => errors.push(e.message));
   await page.addInitScript(pageInit, { seed, storage: { oh_best: best, oh_trail: 1, oh_admin: { unlockAll: false, ...admin } } });

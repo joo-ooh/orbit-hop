@@ -21,8 +21,8 @@
 | `npm run android:dev` | 테스트용 빌드 후 Android Studio 열기 |
 | `npm run pages` | 웹 플레이 페이지(`index.html`)를 게임 최신 버전으로 다시 만들기. 게임을 고친 뒤 실행해서 같이 커밋 |
 | `npm run art` | 아이콘과 런치 화면 다시 그리기 (Python, Pillow 필요) |
-| `npm run store-shots` | 스토어 스크린샷 다시 촬영하고 문구 프레임 씌우기 |
-| `npm run shorts` | 쇼츠용 세로 플레이 영상(`store/video/orbit-hop-shorts.mp4`) 다시 만들기 (ffmpeg, numpy 필요) |
+| `npm run store-shots` | 스토어 스크린샷(한국어, 영어) 다시 촬영하고 문구 프레임 씌우기 |
+| `npm run shorts` / `npm run shorts:en` | 쇼츠용 세로 플레이 영상 다시 만들기: 한국어 `store/video/orbit-hop-shorts.mp4`, 영어 `orbit-hop-shorts-en.mp4` (ffmpeg, numpy 필요) |
 
 ## 폴더 구성
 

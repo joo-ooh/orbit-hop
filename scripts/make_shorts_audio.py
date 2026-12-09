@@ -3,9 +3,10 @@
 Sound effects are re-synthesized from the game's own tone log, the same way the game plays them with
 Web Audio (oscillator + exponential frequency slide + exponential fade), on top of a quiet background loop.
 
-Run from the project root:  python3 scripts/make_shorts_audio.py
+Run from the project root:  python3 scripts/make_shorts_audio.py [--lang en]
 """
 import json
+import sys
 import subprocess
 import wave
 from pathlib import Path
@@ -13,8 +14,10 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-WORK = ROOT / "store/video/work"
-OUT = ROOT / "store/video/orbit-hop-shorts.mp4"
+# --lang en builds the English clip (rendered with `node scripts/shorts.mjs --lang en`)
+LANG = sys.argv[sys.argv.index("--lang") + 1] if "--lang" in sys.argv else "ko"
+WORK = ROOT / "store/video/work" / LANG
+OUT = ROOT / "store/video" / ("orbit-hop-shorts.mp4" if LANG == "ko" else f"orbit-hop-shorts-{LANG}.mp4")
 SR = 44100
 
 
