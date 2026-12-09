@@ -335,7 +335,11 @@ const LEADERBOARD_ID = 'orbithop.best';
 
 // Game text in Korean and English. The game follows the phone's language: Korean phones get Korean,
 // every other language gets English. (The operator panel stays in Korean: only the developer sees it.)
-const LANG = /^ko\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'ko' : 'en';
+// On the web the browser's language decides. In the app the startup code below asks the app itself instead,
+// because the web view can report the system language even when the app runs in another one
+// (iOS per-app language setting, Xcode's App Language test option).
+const langOf = code => /^ko\b/i.test(code || '') ? 'ko' : 'en';
+let LANG = langOf((navigator.languages && navigator.languages[0]) || navigator.language);
 const TEXT = {
   ko: {
     tagline: 'Orbit Hop', titleHtml: '궤도<br>점프', bestRecord: '최고 기록', bestHud: '최고 {n}',
@@ -1215,8 +1219,12 @@ function game() {
   requestAnimationFrame(frame);
 }
 
-// In the app, copy saved progress from native storage before the game reads it
+// In the app: pick the language from the app, and copy saved progress from native storage, before the game starts
 (async () => {
+  const device = nativePlugin('Device');
+  if (device) {
+    try { LANG = langOf((await device.getLanguageCode()).value); } catch {}
+  }
   const prefs = nativePlugin('Preferences');
   if (prefs) {
     for (const key of SAVE_KEYS) {
